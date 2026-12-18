@@ -1,5 +1,5 @@
 <?php
-$pageTitle = $pageTitle ?? 'Bloom & Brew Café';
+$pageTitle =$pageTitle ?? 'Bloom & Brew Café';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -11,6 +11,7 @@ $pageTitle = $pageTitle ?? 'Bloom & Brew Café';
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
@@ -25,19 +26,35 @@ $pageTitle = $pageTitle ?? 'Bloom & Brew Café';
             }
         }
     </script>
+    <!-- Prevent flash of wrong theme on page reload -->
+    <script>
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
 </head>
-<body class="bg-venus-flower/60 text-slate-700 flex flex-col min-h-screen antialiased">
+<body class="bg-venus-flower/60 dark:bg-slate-900 text-slate-700 dark:text-slate-200 flex flex-col min-h-screen antialiased transition-colors duration-200">
 
     <!-- Top Navigation -->
-    <header class="bg-forest-frolic text-white shadow-sm border-b-4 border-mauve-dust">
-        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+    <header class="bg-forest-frolic dark:bg-slate-800 text-white shadow-sm border-b-4 border-mauve-dust">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
             <div class="flex items-center space-x-2">
                 <span class="text-2xl">🌸</span>
                 <span class="text-xl font-bold tracking-wide">Bloom &amp; Brew <span class="font-light text-green-beryl">Café</span></span>
             </div>
-            <span class="text-xs uppercase tracking-wider bg-white/20 text-white px-3 py-1 rounded-full">
-                Seasonal Menu &amp; Pastries
-            </span>
+
+            <div class="flex items-center gap-3">
+                <span class="text-xs uppercase tracking-wider bg-white/20 dark:bg-slate-700 text-white px-3 py-1 rounded-full">
+                    Seasonal Menu &amp; Pastries
+                </span>
+
+                <!-- Dark Mode Toggle Button -->
+                <button id="theme-toggle" type="button"
+                    class="text-xs font-semibold px-3 py-1.5 rounded-full bg-white/20 hover:bg-white/30 dark:bg-slate-700 dark:hover:bg-slate-600 transition flex items-center gap-1.5 cursor-pointer">
+                    <span id="theme-icon">🌙</span>
+                    <span id="theme-text">Dark</span>
+                </button>
+            </div>
         </div>
     </header>
 

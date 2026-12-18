@@ -85,29 +85,29 @@ $summary = getMenuSummary($menuItems);
 <!-- Catalog Header & Summary Bar -->
 <section class="mb-8">
     <div class="mb-6">
-        <h1 class="text-3xl font-bold text-slate-800">Today's Café Menu</h1>
-        <p class="text-slate-600 mt-1">Freshly brewed drinks and baked treats, updated dynamically from the server.</p>
+        <h1 class="text-3xl font-bold text-slate-800 dark:text-slate-100">Today's Café Menu</h1>
+        <p class="text-slate-600 dark:text-slate-400 mt-1">Freshly brewed drinks and baked treats, updated dynamically from the server.</p>
     </div>
 
     <!-- Summary Metric Cards -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="bg-white p-5 rounded-2xl border border-mauve-dust/40 shadow-sm">
+        <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-mauve-dust/40 dark:border-mauve-dust/30 shadow-sm">
             <p class="text-xs font-semibold uppercase tracking-wider text-mauve-dust">Available Selections</p>
-            <p class="text-2xl font-bold text-slate-800 mt-1">
-                <?= $summary['available_items'] ?> <span class="text-sm font-normal text-slate-500">/ <?= $summary['total_items'] ?> menu items</span>
+            <p class="text-2xl font-bold text-slate-800 dark:text-white mt-1">
+                <?= $summary['available_items'] ?> <span class="text-sm font-normal text-slate-500 dark:text-slate-400">/ <?= $summary['total_items'] ?> menu items</span>
             </p>
         </div>
 
-        <div class="bg-white p-5 rounded-2xl border border-bluebell-frost/60 shadow-sm">
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Ready Servings</p>
-            <p class="text-2xl font-bold text-forest-frolic mt-1">
-                <?= number_format($summary['total_servings']) ?> <span class="text-sm font-normal text-slate-500">in kitchen</span>
+        <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-bluebell-frost/60 dark:border-bluebell-frost/30 shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-bluebell-frost">Total Ready Servings</p>
+            <p class="text-2xl font-bold text-forest-frolic dark:text-duck-egg mt-1">
+                <?= number_format($summary['total_servings']) ?> <span class="text-sm font-normal text-slate-500 dark:text-slate-400">in kitchen</span>
             </p>
         </div>
 
-        <div class="bg-white p-5 rounded-2xl border border-green-beryl shadow-sm">
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Menu Value</p>
-            <p class="text-2xl font-bold text-forest-frolic mt-1">
+        <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-green-beryl dark:border-duck-egg/30 shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-green-beryl">Total Menu Value</p>
+            <p class="text-2xl font-bold text-forest-frolic dark:text-green-beryl mt-1">
                 <?= formatPrice($summary['total_value']) ?>
             </p>
         </div>
@@ -122,24 +122,24 @@ $summary = getMenuSummary($menuItems);
 
         if ($stock === 0) {
             $badgeText  = 'Out of Stock';
-            $badgeStyle = 'bg-mauve-dust/25 text-pink-800 border-mauve-dust';
+            $badgeStyle = 'bg-mauve-dust/25 text-pink-800 border-mauve-dust dark:bg-mauve-dust/20 dark:text-pink-200 dark:border-mauve-dust/60';
             $cardStyle  = 'opacity-75';
         } elseif ($stock <= 5) {
             $badgeText  = "Low Stock ({$stock} left)";
-            $badgeStyle = 'bg-bluebell-frost/30 text-indigo-900 border-bluebell-frost';
+            $badgeStyle = 'bg-bluebell-frost/30 text-indigo-900 border-bluebell-frost dark:bg-bluebell-frost/20 dark:text-indigo-200 dark:border-bluebell-frost/60';
             $cardStyle  = '';
         } else {
             $badgeText  = "In Stock ({$stock})";
-            $badgeStyle = 'bg-green-beryl/60 text-teal-900 border-duck-egg';
+            $badgeStyle = 'bg-green-beryl/60 text-teal-900 border-duck-egg dark:bg-duck-egg/20 dark:text-green-beryl dark:border-duck-egg/60';
             $cardStyle  = '';
         }
         ?>
 
-        <article class="bg-white rounded-2xl border border-duck-egg/40 shadow-sm p-6 flex flex-col justify-between transition hover:shadow-md hover:border-mauve-dust/60 <?= $cardStyle ?>">
+        <article class="bg-white dark:bg-slate-800 rounded-2xl border border-duck-egg/40 dark:border-slate-700 shadow-sm p-6 flex flex-col justify-between transition hover:shadow-md hover:border-mauve-dust/60 <?= $cardStyle ?>">
             <div>
                 <!-- Category & Availability Badge Row -->
                 <div class="flex items-center justify-between gap-2 mb-3">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-forest-frolic bg-green-beryl/40 px-2.5 py-1 rounded-md">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-forest-frolic dark:text-duck-egg bg-green-beryl/40 dark:bg-slate-700 px-2.5 py-1 rounded-md">
                         <?= htmlspecialchars($item['category']) ?>
                     </span>
 
@@ -149,15 +149,15 @@ $summary = getMenuSummary($menuItems);
                 </div>
 
                 <!-- Item Title -->
-                <h2 class="text-lg font-bold text-slate-800 leading-snug">
+                <h2 class="text-lg font-bold text-slate-800 dark:text-slate-100 leading-snug">
                     <?= htmlspecialchars($item['name']) ?>
                 </h2>
             </div>
 
             <!-- Price Footer -->
-            <div class="mt-6 pt-4 border-t border-venus-flower flex items-center justify-between">
+            <div class="mt-6 pt-4 border-t border-venus-flower dark:border-slate-700 flex items-center justify-between">
                 <span class="text-xs text-slate-400 uppercase font-medium">Price</span>
-                <span class="text-xl font-extrabold text-forest-frolic">
+                <span class="text-xl font-extrabold text-forest-frolic dark:text-green-beryl">
                     <?= formatPrice($item['price']) ?>
                 </span>
             </div>
